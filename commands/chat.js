@@ -4,10 +4,10 @@ const logger = require('../utils/logger');
 const messenger = require('../utils/messenger');
 
 const MODELS = {
-    PREMIUM: 'claude-fable-5',
-    CODE: 'claude-opus-4-7',
-    DEFAULT: 'claude-sonnet-4-6',
-    LIGHT: 'claude-haiku-4-5'
+    PREMIUM: 'claude-fable-5-1',
+    CODE: 'claude-opus-5-5',
+    DEFAULT: 'claude-sonnet-5-5',
+    LIGHT: 'claude-haiku-5-5'
 };
 const CODE_PROMPTS = new Set([
     'code',

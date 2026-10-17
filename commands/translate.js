@@ -63,7 +63,7 @@ module.exports = {
                 (async () => {
                     let usedModel = 'unknown';
                     let usage = {};
-                    let modelToUse = 'claude-haiku-4-5';
+                    let modelToUse = 'claude-haiku-5-5';
                     try {
                         const messages = [
                             { role: 'user', content: request }
