@@ -65,11 +65,16 @@ DISCORD.on(Discord.Events.InteractionCreate, async (interaction) => {
         await logger.commandToFile(interaction);
         await command.execute(interaction, ANTHROPIC);
     } catch (error) {
-        await interaction.reply({
+        await logger.errorToFile('コマンドを実行中にエラーが発生', error);
+        const errorResponse = {
             content: messenger.errorMessages('コマンドを実行中にエラーが発生しました', error.message),
             flags: Discord.MessageFlags.Ephemeral
-        });
-        await logger.errorToFile('コマンドを実行中にエラーが発生', error);
+        };
+        if (interaction.replied || interaction.deferred) {
+            await interaction.followUp(errorResponse).catch(() => { });
+        } else {
+            await interaction.reply(errorResponse).catch(() => { });
+        }
     }
 });
 

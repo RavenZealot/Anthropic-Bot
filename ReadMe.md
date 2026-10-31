@@ -9,6 +9,7 @@ AI chat bot for Discord using Anthropic API
 
 ## Required (Only once)
 
+- Node.js 22 or later
 - `.env` (Root directory)
   - ANTHROPIC_ORG_ID : Anthropic [Organization ID](https://platform.claude.com/settings/organization)
     Currently, the Organization ID is not used in the API.
